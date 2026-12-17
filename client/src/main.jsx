@@ -44,23 +44,10 @@ import {
   YAxis,
 } from 'recharts';
 import './styles.css';
-
-const request = async (url, options = {}) => {
-  const response = await fetch(url, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    credentials: 'include',
-  });
-  const text = await response.text();
-  let body = {};
-  try {
-    body = text ? JSON.parse(text) : {};
-  } catch {
-    throw new Error('The server returned an invalid response');
-  }
-  if (!response.ok) throw new Error(body.message || body.error || 'Request failed');
-  return body;
-};
+import { request, authApi } from './services/api';
+import { useAuth } from './hooks/useAuth';
+import { useDepartments } from './hooks/useDepartments';
+import { dashboardApi } from './features/dashboard/dashboardApi';
 const today = new Intl.DateTimeFormat('en-US', {
   weekday: 'long',
   month: 'long',
@@ -305,8 +292,8 @@ function Dashboard({ user, goEmployees, onAdd }) {
     try {
       setError('');
       const [s, a] = await Promise.all([
-        request('/api/dashboard/stats'),
-        request('/api/dashboard/analytics'),
+        dashboardApi.stats(),
+        dashboardApi.analytics(),
       ]);
       setStats(s);
       setAnalytics(a);
@@ -1157,26 +1144,14 @@ function ErrorState({ message, retry }) {
 }
 
 function App() {
-  const [user, setUser] = useState(null);
+  const { user, setUser, logout } = useAuth();
   const [page, setPage] = useState('dashboard');
   const [mobileNav, setMobileNav] = useState(false);
   const [modal, setModal] = useState(null);
   const [selected, setSelected] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [employeeDepartments, setEmployeeDepartments] = useState([]);
-  useEffect(() => {
-    request('/api/auth/me')
-      .then(setUser)
-      .catch(() => {});
-    request('/api/departments')
-      .then(setEmployeeDepartments)
-      .catch(() => {});
-  }, []);
+  const { departments: employeeDepartments, reload: reloadDepartments } = useDepartments();
   if (!user) return <Login onLogin={setUser} />;
-  const logout = async () => {
-    await request('/api/auth/logout', { method: 'POST' });
-    setUser(null);
-  };
   const addEmployee = () => setModal('employee');
   const openDetails = (employee) => setSelected(employee);
   const closeModal = () => setModal(null);
@@ -1188,9 +1163,7 @@ function App() {
   const saved = () => {
     closeModal();
     setRefreshKey((key) => key + 1);
-    request('/api/departments')
-      .then(setEmployeeDepartments)
-      .catch(() => {});
+    reloadDepartments();
   };
   return (
     <div className="app-shell">

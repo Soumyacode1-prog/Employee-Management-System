@@ -1,11 +1,15 @@
 const express = require("express"),
-  { Pool } = require("pg"),
   path = require("path"),
   fs = require("fs"),
   bcrypt = require("bcryptjs"),
   jwt = require("jsonwebtoken"),
   cookieParser = require("cookie-parser"),
   dotenv = require("dotenv");
+const { createDatabase } = require('./src/config/database');
+const authMiddleware = require('./src/middleware/auth');
+const { setPool } = require('./src/models/db');
+const employeeRoutes = require('./src/routes/employeeRoutes');
+const departmentRoutes = require('./src/routes/departmentRoutes');
 dotenv.config({ path: path.join(__dirname, ".env") });
 const app = express();
 app.use((req, res, next) => {
@@ -26,31 +30,15 @@ app.use((req, res, next) => {
 });
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-const dbPassword = process.env.DB_PASSWORD;
-if (typeof dbPassword !== "string" || dbPassword.length === 0) {
-  throw new Error(
-    "DB_PASSWORD is missing. Create server/.env and set it to your PostgreSQL password.",
-  );
-}
-const pool = new Pool({
-  user: String(process.env.DB_USER || "postgres"),
-  password: dbPassword,
-  host: String(process.env.DB_HOST || "localhost"),
-  port: Number(process.env.DB_PORT || 5432),
-  database: String(process.env.DB_NAME || "employee_management"),
-});
+const pool = createDatabase();
+setPool(pool);
 const q = (t, p = []) => pool.query(t, p);
 const secret = process.env.JWT_SECRET || "local-development-secret";
-function auth(req, res, next) {
-  try {
-    const header = req.headers.authorization || "";
-    const token = req.cookies.token || header.replace("Bearer ", "");
-    req.user = jwt.verify(token, secret);
-    next();
-  } catch (e) {
-    res.status(401).json({ error: "Authentication required" });
-  }
-}
+const auth = authMiddleware;
+// MVC feature routes are mounted before the legacy handlers below.
+// They preserve the existing /api contract while moving CRUD logic into models/controllers.
+app.use('/api/employees', employeeRoutes);
+app.use('/api/departments', departmentRoutes);
 app.post("/api/auth/login", async (req, res) => {
   try {
     const r = await q("SELECT * FROM users WHERE LOWER(email)=LOWER($1)", [
