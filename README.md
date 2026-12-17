@@ -105,6 +105,16 @@ This starts:
 
 The Vite development proxy sends `/api` requests to the backend. To run separately, use `npm run server` and `npm run client` in two terminals.
 
+## Run with Docker
+
+Docker Compose starts PostgreSQL, the Express API, and the React/Nginx frontend:
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://localhost:5173`. Check the services with `docker compose ps` and inspect backend output with `docker compose logs -f backend`. The database is stored in the named `postgres_data` volume. Do not use `docker compose down -v` unless you intentionally want to remove the database data.
+
 ## Login
 
 Use the admin email and password stored in your local `users` table. The `.env.example` values are dummy development values only; replace the database password, JWT secret, and admin password locally before running. JWT authentication is held in an HttpOnly cookie and is cleared by Logout.
