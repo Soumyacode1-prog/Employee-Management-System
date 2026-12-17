@@ -1,0 +1,95 @@
+# TeamDesk Employee Management System
+
+This project is split cleanly into a React frontend and a Node/Express backend. It uses only the local PostgreSQL database named `employee_management`.
+
+## Structure
+
+```text
+client/                 React + Vite frontend
+server/                 Express API and PostgreSQL code
+server/schema.sql       Database schema
+server/scripts/         Database/admin scripts
+postman_collection.json API requests
+EXPLANATION.md          Interview notes
+```
+
+## Setup
+
+Requirements: Node.js, npm, and PostgreSQL running locally.
+
+Create `server/.env`:
+
+```env
+DB_USER=postgres
+DB_PASSWORD=YOUR_LOCAL_POSTGRES_PASSWORD
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=employee_management
+PORT=5000
+JWT_SECRET=use_a_long_random_secret
+NODE_ENV=development
+```
+
+Install all packages from the project root:
+
+```bash
+npm install
+cd server && npm install
+cd ../client && npm install
+cd ..
+```
+
+If the existing database tables are not present, run this without deleting any existing data:
+
+```bash
+psql -U postgres -d employee_management -f server/schema.sql
+```
+
+If the admin password is not bcrypt-hashed, update it once:
+
+```bash
+node server/scripts/create-admin.js admin@example.com admin123
+```
+
+To create the demo departments and 12 employees used by the dashboard, run:
+
+```bash
+npm run seed:demo
+```
+
+The seed is repeatable: it creates the schema if needed and updates the same demo records instead of duplicating them.
+
+## Run
+
+From the project root:
+
+```bash
+npm run dev
+```
+
+This starts:
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5000
+- Health check: http://localhost:5000/api/health
+
+The Vite development proxy sends `/api` requests to the backend. To run separately, use `npm run server` and `npm run client` in two terminals.
+
+## Login
+
+Use the admin email and password stored in your local `users` table. The sample setup uses `admin@example.com` and `admin123`. JWT authentication is held in an HttpOnly cookie and is cleared by Logout.
+
+## Main API routes
+
+`POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `GET /api/dashboard/stats`, full CRUD under `/api/employees`, and full CRUD under `/api/departments`.
+
+Employee listing supports `search`, `department_id`, `status`, `page`, `limit`, `sort`, and `order` query parameters.
+
+## Verification
+
+```bash
+node --check server/server.js
+node --check server/scripts/create-admin.js
+```
+
+The current environment has no PostgreSQL response on `localhost:5432` and cannot resolve the npm registry, so database and Vite build verification must be run on the computer where PostgreSQL and npm are available.

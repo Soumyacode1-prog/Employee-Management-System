@@ -1,0 +1,8 @@
+{
+  "name": "employee-management-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js", "dev": "node server.js", "db:setup": "psql -d employee_management -f schema.sql", "db:seed": "node scripts/create-admin.js", "db:seed-demo": "node scripts/seed-demo.js" },
+  "dependencies": { "bcryptjs": "^2.4.3", "cookie-parser": "^1.4.7", "dotenv": "^16.4.7", "express": "^4.21.2", "jsonwebtoken": "^9.0.2", "pg": "^8.13.1" },
+  "devDependencies": { "nodemon": "^3.1.9" }
+}
