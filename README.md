@@ -10,7 +10,7 @@ server/                 Express API and PostgreSQL code
 server/schema.sql       Database schema
 server/scripts/         Database/admin scripts
 postman_collection.json API requests
-EXPLANATION.md          Interview notes
+EXPLANATION.md         
 ```
 
 ## Setup
