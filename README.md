@@ -1,18 +1,47 @@
 # TeamDesk Employee Management System
 
 
-This project is split cleanly into a React frontend and a Node/Express backend. It uses only the local PostgreSQL database named `employee_management`.
+This project is split into a React frontend and an Express MVC backend. It uses the local PostgreSQL database named `employee_management`.
 
 ## Structure
 
 ```text
-client/                 React + Vite frontend
-server/                 Express API and PostgreSQL code
-server/schema.sql       Database schema
-server/scripts/         Database/admin scripts
+client/
+└── src/
+    ├── features/       Feature-based API modules: auth, dashboard, employees, departments
+    ├── hooks/          Reusable React state and data-loading hooks
+    ├── services/       Shared HTTP request client
+    ├── main.jsx        React entry point and current application UI
+    └── styles.css      Global styles
+
+server/
+├── src/
+│   ├── config/         Database configuration
+│   ├── middleware/     JWT authentication middleware
+│   ├── models/         PostgreSQL queries and data access
+│   ├── controllers/    Request handling and response formatting
+│   └── routes/         REST endpoint definitions
+├── schema.sql          Database schema
+└── scripts/            Database/admin scripts
+
 postman_collection.json API requests
-EXPLANATION.md         
 ```
+
+## Architecture
+
+The backend follows MVC:
+
+```text
+Route → Controller → Model → PostgreSQL
+```
+
+The frontend follows a feature-based structure:
+
+```text
+Feature API → React hook → UI component
+```
+
+Authentication is handled with JWTs stored in HttpOnly cookies. During development, Vite proxies `/api` requests from port `5173` to the Express server on port `5000`.
 
 ## Setup
 
