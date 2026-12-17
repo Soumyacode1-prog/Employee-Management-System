@@ -1,5 +1,6 @@
 # TeamDesk Employee Management System
 
+
 This project is split cleanly into a React frontend and a Node/Express backend. It uses only the local PostgreSQL database named `employee_management`.
 
 ## Structure
@@ -77,13 +78,26 @@ The Vite development proxy sends `/api` requests to the backend. To run separate
 
 ## Login
 
-Use the admin email and password stored in your local `users` table. The sample setup uses `admin@example.com` and `admin123`. JWT authentication is held in an HttpOnly cookie and is cleared by Logout.
+Use the admin email and password stored in your local `users` table. The `.env.example` values are dummy development values only; replace the database password, JWT secret, and admin password locally before running. JWT authentication is held in an HttpOnly cookie and is cleared by Logout.
 
 ## Main API routes
 
-`POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `GET /api/dashboard/stats`, full CRUD under `/api/employees`, and full CRUD under `/api/departments`.
+`POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `GET /api/dashboard/stats`, `GET /api/dashboard/analytics`, full CRUD under `/api/employees`, and full CRUD under `/api/departments`.
 
 Employee listing supports `search`, `department_id`, `status`, `page`, `limit`, `sort`, and `order` query parameters.
+
+## Application screenshots
+
+The screenshots below show the redesigned TeamDesk interface using the application’s real database-backed views and controls:
+
+| Screen | Preview |
+| --- | --- |
+| Login | [Open login screenshot](screenshots/login/login%20page.png) |
+| Dashboard | [Open dashboard screenshot](screenshots/dashboard.png) |
+| Employees | [Open employees screenshot](screenshots/employee.png) |
+| Departments | [Open departments screenshot](screenshots/departments.png) |
+
+The dashboard screenshot includes the live employee statistics, department distribution, workforce status, and recent employee sections. The Employees and Departments screenshots show the searchable employee directory, filters, pagination, department cards, employee counts, and CRUD actions.
 
 ## Verification
 
