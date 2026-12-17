@@ -3,7 +3,10 @@ const db = require('./db');
 async function findMany({ search = '', department_id, status, sort = 'joining_date', order = 'DESC', page = 1, limit = 10 }) {
   const clauses = [];
   const params = [];
-  if (search) { params.push(`%${search}%`); clauses.push(`LOWER(e.name) LIKE LOWER($${params.length})`); }
+  if (search) {
+    params.push(`%${search}%`);
+    clauses.push(`(LOWER(e.name) LIKE LOWER($${params.length}) OR LOWER(e.email) LIKE LOWER($${params.length}))`);
+  }
   if (department_id) { params.push(department_id); clauses.push(`e.department_id=$${params.length}`); }
   if (status) { params.push(status); clauses.push(`e.status=$${params.length}`); }
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';

@@ -401,11 +401,18 @@ async function start() {
   );
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 }
-start().catch((error) => {
-  console.error("Database startup failed:", error.message || error);
-  process.exit(1);
-});
+}
+
+if (require.main === module) {
+  start().catch((error) => {
+    console.error("Database startup failed:", error.message || error);
+    process.exit(1);
+  });
+}
+
+module.exports = app;
