@@ -288,7 +288,7 @@ app.get("*", (_, res) =>
   res.sendFile(path.join(__dirname, "public/index.html")),
 );
 async function start() {
-  // Create the schema before running migrations that reference its tables.
+  // Create all tables before running migrations that reference them.
   await q(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
 
   await pool
@@ -308,7 +308,7 @@ async function start() {
   ];
   for (const department of demoDepartments) {
     await q(
-      "INSERT INTO departments(department_name,description) SELECT $1::varchar,$2 WHERE NOT EXISTS (SELECT 1 FROM departments WHERE LOWER(department_name)=LOWER($1::varchar))",
+      "INSERT INTO departments(department_name,description) SELECT $1::varchar, $2 WHERE NOT EXISTS (SELECT 1 FROM departments WHERE LOWER(department_name)=LOWER($1::varchar))",
       department,
     );
     await q(
