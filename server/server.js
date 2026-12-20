@@ -288,6 +288,9 @@ app.get("*", (_, res) =>
   res.sendFile(path.join(__dirname, "public/index.html")),
 );
 async function start() {
+  // Create the schema before running migrations that reference its tables.
+  await q(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
+
   await pool
     .query(
       "ALTER TABLE employees ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP",
@@ -295,7 +298,6 @@ async function start() {
     .catch((error) => {
       if (error.code !== "42P01") throw error;
     });
-  await q(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
   const demoDepartments = [
     ["Engineering", "Builds and maintains the product"],
     ["Design", "Product and visual design"],
@@ -306,7 +308,7 @@ async function start() {
   ];
   for (const department of demoDepartments) {
     await q(
-      "INSERT INTO departments(department_name,description) SELECT $1,$2 WHERE NOT EXISTS (SELECT 1 FROM departments WHERE LOWER(department_name)=LOWER($1))",
+      "INSERT INTO departments(department_name,description) SELECT $1::varchar,$2 WHERE NOT EXISTS (SELECT 1 FROM departments WHERE LOWER(department_name)=LOWER($1::varchar))",
       department,
     );
     await q(
@@ -397,11 +399,11 @@ async function start() {
       "Admin",
     ],
   );
-  app.listen(process.env.PORT || 5000, () =>
-    console.log(
-      "Running locally at http://localhost:" + (process.env.PORT || 5000),
-    ),
-  );
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
 }
 start().catch((error) => {
   console.error("Database startup failed:", error.message || error);
