@@ -308,11 +308,11 @@ async function start() {
   ];
   for (const department of demoDepartments) {
     await q(
-      "INSERT INTO departments(department_name,description) SELECT $1::varchar, $2 WHERE NOT EXISTS (SELECT 1 FROM departments WHERE LOWER(department_name)=LOWER($1::varchar))",
+      "INSERT INTO departments(department_name,description) SELECT $1::varchar, $2::text WHERE NOT EXISTS (SELECT 1 FROM departments WHERE LOWER(department_name)=LOWER($1::varchar))",
       department,
     );
     await q(
-      "UPDATE departments SET description=$2 WHERE LOWER(department_name)=LOWER($1)",
+      "UPDATE departments SET description=$2::text WHERE LOWER(department_name)=LOWER($1::varchar)",
       department,
     );
   }
@@ -380,11 +380,11 @@ async function start() {
   ];
   for (const employee of demoEmployees) {
     await q(
-      "INSERT INTO employees(name,email,phone,department_id,designation,joining_date,salary,status) SELECT $1,$2,$3,id,$5,$6,$7,$8 FROM departments WHERE LOWER(department_name)=LOWER($4) AND NOT EXISTS (SELECT 1 FROM employees WHERE LOWER(email)=LOWER($2))",
+      "INSERT INTO employees(name,email,phone,department_id,designation,joining_date,salary,status) SELECT $1::varchar,$2::varchar,$3::varchar,id,$5::varchar,$6::date,$7::numeric,$8::varchar FROM departments WHERE LOWER(department_name)=LOWER($4::varchar) AND NOT EXISTS (SELECT 1 FROM employees WHERE LOWER(email)=LOWER($2::varchar))",
       employee,
     );
     await q(
-      "UPDATE employees SET name=$1,phone=$3,department_id=(SELECT id FROM departments WHERE LOWER(department_name)=LOWER($4)),designation=$5,joining_date=$6,salary=$7,status=$8 WHERE LOWER(email)=LOWER($2)",
+      "UPDATE employees SET name=$1::varchar,phone=$3::varchar,department_id=(SELECT id FROM departments WHERE LOWER(department_name)=LOWER($4::varchar)),designation=$5::varchar,joining_date=$6::date,salary=$7::numeric,status=$8::varchar WHERE LOWER(email)=LOWER($2::varchar)",
       employee,
     );
   }
