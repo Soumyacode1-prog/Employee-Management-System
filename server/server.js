@@ -131,7 +131,7 @@ app.get("/api/employees", auth, async (req, res) => {
       p = [];
     if (search) {
       p.push("%" + search + "%");
-      w.push(`LOWER(e.name) LIKE LOWER($${p.length})`);
+      w.push(`(LOWER(e.name) LIKE LOWER($${p.length}) OR LOWER(e.email) LIKE LOWER($${p.length}))`);
     }
     if (department_id) {
       p.push(department_id);
