@@ -35,19 +35,6 @@ setPool(pool);
 const q = (t, p = []) => pool.query(t, p);
 const secret = process.env.JWT_SECRET || "local-development-secret";
 const auth = authMiddleware;
-let initialization;
-const ensureInitialized = () => {
-  if (!initialization) initialization = start();
-  return initialization;
-};
-app.use(async (_, res, next) => {
-  try {
-    await ensureInitialized();
-    next();
-  } catch (e) {
-    res.status(500).json({ error: e.message });
-  }
-});
 // MVC feature routes are mounted before the legacy handlers below.
 // They preserve the existing /api contract while moving CRUD logic into models/controllers.
 app.use('/api/employees', employeeRoutes);
@@ -422,7 +409,7 @@ if (require.main === module) {
 }
 
 if (require.main === module) {
-  ensureInitialized().catch((error) => {
+  start().catch((error) => {
     console.error("Database startup failed:", error.message || error);
     process.exit(1);
   });
