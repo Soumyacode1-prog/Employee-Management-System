@@ -6,3 +6,5 @@ dist/
 client/dist/
 coverage/
 .DS_Store
+.neon
+.vercel/
