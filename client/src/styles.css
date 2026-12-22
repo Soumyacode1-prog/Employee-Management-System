@@ -1011,6 +1011,10 @@ button:disabled {
   }
 }
 @media (max-width: 1050px) {
+  .main {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1020,6 +1024,9 @@ button:disabled {
   .login-copy h1,
   .art-copy h2 {
     font-size: 34px;
+  }
+  .department-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 700px) {
@@ -1050,6 +1057,9 @@ button:disabled {
   }
   .topbar h1 {
     font-size: 18px;
+  }
+  .breadcrumbs {
+    display: none;
   }
   .top-actions {
     gap: 0;
@@ -1123,5 +1133,110 @@ button:disabled {
   }
   .login-art {
     display: none;
+  }
+}
+@media (max-width: 520px) {
+  .main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .topbar {
+    height: 76px;
+  }
+  .topbar h1 {
+    font-size: 16px;
+  }
+  .top-actions {
+    gap: 6px;
+  }
+  .welcome-banner {
+    min-height: 230px;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .welcome-banner h2 {
+    font-size: 22px;
+    max-width: 240px;
+  }
+  .welcome-banner p:not(.eyebrow) {
+    max-width: 240px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-card {
+    align-items: center;
+  }
+  .panel {
+    padding: 14px;
+    border-radius: 13px;
+  }
+  .panel-heading {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .filters {
+    align-items: stretch;
+  }
+  .search-wrap,
+  .filters select,
+  .filters .clear-button {
+    width: 100%;
+    min-width: 0;
+  }
+  .filters select {
+    flex: 1;
+  }
+  .page-intro .primary {
+    width: 100%;
+    justify-content: center;
+  }
+  .page-intro h2 {
+    font-size: 23px;
+  }
+  .modal,
+  .details-drawer {
+    padding: 20px 16px;
+  }
+  .small-modal {
+    margin: 10px;
+    max-height: calc(100vh - 20px);
+    overflow: auto;
+  }
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+  .modal-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+  .login-panel {
+    padding: 24px 18px;
+  }
+  .login-copy {
+    margin-top: 48px;
+  }
+  .login-copy h1 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 360px) {
+  .main {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .topbar h1 {
+    font-size: 15px;
+  }
+  .welcome-banner h2 {
+    font-size: 20px;
+  }
+  .stat-card {
+    padding: 12px;
+  }
+  .employee-table {
+    min-width: 590px;
   }
 }
